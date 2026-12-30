@@ -11,46 +11,51 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
   integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-tab="stops">
 
-<div id="mapwrap">
-  <div id="map"></div>
-  <div id="pin" aria-hidden="true" hidden></div>
-  <button id="locate" type="button" aria-label="Konumumu göster">
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
-  </button>
-</div>
+<main>
+  <section id="mapwrap" aria-label="Harita">
+    <div id="map"></div>
+    <div id="pin" aria-hidden="true" hidden></div>
+    <button id="locate" type="button" aria-label="Konumumu göster"></button>
+    <div id="card" aria-live="polite"></div>
+    <form id="pick" hidden>
+      <h2 id="pick-title"></h2>
+      <p>Haritayı parmağınla kaydır, iğnenin ucu dükkânın üstüne gelsin.</p>
+      <input id="pick-name" type="text" maxlength="80" autocomplete="off" placeholder="Dükkânın adı" aria-label="Dükkânın adı">
+      <div class="row">
+        <button type="button" id="pick-cancel">Vazgeç</button>
+        <button type="submit" class="main" id="pick-save"></button>
+      </div>
+    </form>
+  </section>
 
-<div id="top">
-  <form id="search" role="search">
-    <input id="q" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off"
-      placeholder="Durak ekle" aria-label="Durak ara">
-    <button type="submit" aria-label="Ara"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
-  </form>
-  <ul id="results" hidden></ul>
-</div>
+  <section id="page-stops" class="page" aria-label="Duraklar"></section>
+  <section id="page-summary" class="page" aria-label="Günün özeti"></section>
+  <section id="page-settings" class="page" aria-label="Ayarlar"></section>
 
-<section id="sheet" aria-label="Rota">
-  <button id="handle" type="button" aria-controls="body" aria-expanded="true" aria-label="Listeyi aç veya kapat"><span></span></button>
-  <div id="head" aria-live="polite"></div>
-  <div id="body"></div>
-</section>
+  <section id="page-add" class="page" aria-label="Yeni durak ekle">
+    <header>
+      <button id="add-back" type="button" class="link">Geri</button>
+      <h1>Yeni durak ekle</h1>
+    </header>
+    <div class="scroll">
+      <form id="search" role="search">
+        <input id="q" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off"
+          placeholder="Dükkân veya adres yaz" aria-label="Dükkân veya adres">
+        <button type="submit" class="main">Ara</button>
+      </form>
+      <ul id="results"></ul>
+      <ul id="ways"></ul>
+    </div>
+  </section>
+</main>
 
-<form id="pick" hidden>
-  <h2 id="pick-title"></h2>
-  <p>Haritayı kaydır, iğnenin ucunu kapıya getir.</p>
-  <input id="pick-name" type="text" maxlength="80" autocomplete="off" placeholder="Durağın adı" aria-label="Durağın adı">
-  <div class="row">
-    <button type="button" class="quiet" id="pick-cancel">Vazgeç</button>
-    <button type="submit" class="main" id="pick-save"></button>
-  </div>
-</form>
+<nav id="tabs" aria-label="Bölümler"></nav>
 
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" hidden></div>
